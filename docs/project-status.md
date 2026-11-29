@@ -1,6 +1,6 @@
 # sheltermatch 現状整理・開発方針
 
-更新日: 2026-10-04
+更新日: 2026-10-04（2026-11-29 に、`v1.2.1` タグの状態・結果CSVの列の表・関連ドキュメントを更新。ほかの記述は 2026-10-04 時点のもの）
 
 **現在の状態（2026-10-04）**: v1.0.0 は運用を開始した段階。担当部署の実運用レビューを受けて、v1.1.0 として必要な情報への
 絞り込み（縮退・簡素化。機能の追加ではない）を行い、その後、自治体ごとの設定ファイルを導入した（v1.2.0。タグ・GitHub Release
@@ -24,9 +24,11 @@
   * `v1.2.0` タグ・GitHub Release: 公開済み（PR #54 のマージコミット `d85cf9a` を指す。移動・削除・付け直しはしない）
   * 通常運用Notebook（`sheltermatch.ipynb`・`address_geocode.ipynb`）の取得先: `v1.2.1`（`SHELTERMATCH_CODE_REF`。
     v1.2.0 の不具合修正版。[docs/bugfix-2026-10-04.md](./bugfix-2026-10-04.md)）
-  * `v1.2.1` タグ: 取得先を `v1.2.1` にしたPRのマージ後に、人間がマージコミットへ新規作成する（未作成）
-  * Google Colab 実機確認: `v1.2.1` タグの作成後に実施する（未実施）
-  * 担当部署への配布: 実機確認後（`v1.2.1` は未配布）
+  * `v1.2.1` タグ: 作成済み（`b4a8235`。「6.4」）
+  * Google Colab 実機確認: `v1.2.1` タグの作成後に実施する（この文書に実施の記録はない）
+  * 担当部署への配布: 実機確認後（この文書に配布の記録はない）
+  * `main` の `src/` は `v1.2.1` より新しい（レビュー画面のデザイン改訂・ライセンス／第三者通知の同梱など）。取得先を
+    更新するまで運用には反映されない
 * 今後は機能追加よりも、依頼部署からの利用フィードバック・運用上の不具合への対応・公開データ更新時の再確認を
   中心にする（「8. 今後の優先順位」）
 
@@ -184,6 +186,20 @@ resident_in_hazard, resident_hazard_types,
 candidate_1, distance_1_m, candidate_2, distance_2_m, candidate_3, distance_3_m
 ```
 
+| 列 | 内容 |
+| --- | --- |
+| `resident_id` `address` `latitude` `longitude` `geocode_status` | 入力CSVの値（そのまま） |
+| `match_status` | 座標の状態（`ok` / `no_coordinates`（空欄）/ `invalid_coordinates`（値はあるが使えない）） |
+| `resident_in_hazard` | 本人住所がハザード区域内（境界上含む）か。`True` / `False` / 空欄 |
+| `resident_hazard_types` | 該当したハザードの種別（詳細区分つき。複数あれば `;` 区切り） |
+| `candidate_1` `distance_1_m` | 最も近い避難所の名称と直線距離（メートル） |
+| `candidate_2` `distance_2_m` | 2番目に近い避難所と直線距離 |
+| `candidate_3` `distance_3_m` | 3番目に近い避難所と直線距離 |
+
+* ファイルは UTF-8 BOM付き（Excelで開ける）
+* `resident_in_hazard` は、有効な座標で実際に判定できたときだけ `True` / `False` になる。**空欄は「判定できなかった」
+  （座標が使えない、またはハザード判定を実施していない）であり、「区域外」ではない**（集計の数え方は
+  [hazard-data.md](./hazard-data.md) の「9」）
 * 入力CSVにほかの列（独自の備考列など）があれば、この14列の後ろにそのまま残す（入力情報を黙って消さない）
 * 前回の結果CSV（v1.0.0 の旧列を含む）を再投入した場合は、このツールが作る列（旧版の `candidate_N_disaster_support`・
   `candidate_N_shelter_*`・`candidate_N_straight_line_*` を含む）だけを今回の結果で置き換える。`candidate_1_備考` の
@@ -405,7 +421,8 @@ GitHubの指定した版（現在は `v1.2.1` タグ）から取得し、`import
 8. 実データで、`assigned_shelters.csv` と `sheltermatch_review.zip` の内容を確認する
 9. 問題がなければ `v1.2.1` を担当部署へ配布する
 
-現在は手順1の段階（`v1.2.1` タグは未作成、Google Colab 実機確認は未実施、担当部署へは未配布）。確認完了までは
+現在の状態: `v1.2.1` タグは作成済み（2026-10-04 のPR #57 のマージコミット `b4a8235` を指す。2026-11-29 に `git tag` で確認）。
+手順5〜9（Google Colab 実機確認・担当部署への配布）の実施状況は、この文書には記録がない（確認できていない）。確認完了までは
 配布しない。実データの件数・住所・個人情報はドキュメントへ記載しない。
 
 それ以前に Google Drive 等へ保存した Notebook は、取得する版が古いままの場合がある。通常運用では最新の `main` の
@@ -659,7 +676,7 @@ assigned_shelters.csv / sheltermatch_review.zip
 
 | ドキュメント | 内容 |
 | --- | --- |
-| [README.md](../README.md) | 利用者向けの説明（入力・出力・操作方法） |
+| [README.md](../README.md) | 入口（目的・使い方・入出力の概要・重要な注意・リポジトリの構成・各文書への案内） |
 | [CHANGELOG.md](../CHANGELOG.md) | 変更履歴 |
 | [docs/address-data.md](./address-data.md) | ABR公式データの取得手順、`geocode_status` の読み方、ABR更新時の再変換手順、住所変換の実機確認結果 |
 | [docs/hazard-data.md](./hazard-data.md) | ハザードデータの取得元・投入手順・ジオメトリの扱い |
@@ -670,3 +687,5 @@ assigned_shelters.csv / sheltermatch_review.zip
 | [docs/bugfix-2026-09-21.md](./bugfix-2026-09-21.md) / [09-22](./bugfix-2026-09-22.md) / [09-23](./bugfix-2026-09-23.md) / [10-04](./bugfix-2026-10-04.md) | 通常業務で支障となる不具合の修正記録 |
 | [docs/pre-production-check-2026-09-28.md](./pre-production-check-2026-09-28.md) | 実データ投入前の事前確認（サンドボックスでの確認結果と対応案。その後の対応状況・実機確認の結果を追記） |
 | [test/README.md](../test/README.md) | 自動テスト・CIと実機確認の分担 |
+| [configs/README.md](../configs/README.md) | 自治体ごとの設定ファイルの形・優先順位・別の自治体で使う方法 |
+| [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) | ライセンスの適用範囲、外部データ・ライブラリの権利と確認状況 |
