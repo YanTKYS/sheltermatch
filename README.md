@@ -30,7 +30,8 @@
    （`ENABLE_HAZARD_CHECK = False`・`SHELTER_SOURCE = "csv"`）は、このセルを書き換えます。
    設定の項目・優先順位・別の自治体の追加方法は [configs/README.md](configs/README.md) を参照してください
 3. 「ランタイム → すべてのセルを実行」
-4. 画面の指示に従って、要支援者CSV（と、必要ならハザードデータ）をアップロードする
+4. 画面の指示に従って、要支援者CSV（と、必要ならハザードデータ）をアップロードする。ハザードデータは、対象地域に必要な
+   ファイルを **すべてまとめて** 選ぶ（糸満市の例と、投入前後の確認は [docs/hazard-data.md](docs/hazard-data.md) の「7」）
 5. `assigned_shelters.csv` と `sheltermatch_review.zip` をダウンロードする
 
 要支援者CSVに住所しかない場合は、先に `address_geocode.ipynb` で緯度・経度を付けてください（手順・必要なABRデータ・
@@ -56,7 +57,7 @@ assigned_shelters.csv / sheltermatch_review.zip
 | --- | --- | --- |
 | 要支援者一覧CSV | 5列 `resident_id,address,latitude,longitude,geocode_status`（[テンプレート](templates/residents.csv)）。`resident_id` は空欄・重複不可。座標が空欄・不正な行も削除せず、入力値をそのまま結果CSVへ残す | [docs/address-data.md](docs/address-data.md) の「7」 |
 | 避難所一覧 | 設定ファイルで指定した自治体の BODIK Data API（自治体標準オープンデータ・指定緊急避難場所）から取得。失敗した場合はCSVアップロードへ自動で切り替わる。使うのは名称・緯度・経度だけ | [docs/project-status.md](docs/project-status.md) の「4.2」 |
-| ハザード区域データ（任意） | `ENABLE_HAZARD_CHECK = True` のときだけ使う。`.geojson` 単体、または国・県等の公式配布ZIPをそのままアップロードする | [docs/hazard-data.md](docs/hazard-data.md) |
+| ハザード区域データ（任意） | `ENABLE_HAZARD_CHECK = True` のときだけ使う。`.geojson` 単体、または国・県等の公式配布ZIPをそのままアップロードする。津波は国土数値情報A40を第一候補とし、種別名の入力欄に `津波` と入力する | [docs/hazard-data.md](docs/hazard-data.md) |
 
 ### 出力
 
@@ -69,6 +70,8 @@ assigned_shelters.csv / sheltermatch_review.zip
 
 - `resident_in_hazard` は、有効な座標で実際に判定できたときだけ `True` / `False` になる。**空欄は「判定できなかった」
   （座標が使えない、またはハザード判定を実施していない）であり、「区域外」ではない**
+- `True` は、読み込んだ区域に該当した（境界上を含む）という意味。**`False`（「ハザード該当なし」）は、読み込んで判定対象とした
+  区域に該当しなかったという意味で、「安全」ではない**。投入していない災害・地域・区分は判定していない
 - 座標が使えない行は、行を削除せず、`match_status` に理由を残し、ハザード・候補・距離を空欄にする
   （曖昧な座標や近い住所での補完はしない）
 - ハザード別の人数は大分類ごとに「人」を数える。複数の大分類に該当する人はそれぞれに1人ずつ数えるため、各分類の合計は
@@ -145,7 +148,7 @@ python3 -m unittest discover -s test
 次のものには、MIT License を **適用しません**。それぞれの提供元の著作権表示・ライセンス・利用条件に従ってください。
 範囲と、確認が済んでいない事項は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) にまとめています。
 
-- 外部のデータ（BODIK の指定緊急避難場所、国土数値情報 A31a / A33、沖縄県のハザードデータ、デジタル庁ABR、
+- 外部のデータ（BODIK の指定緊急避難場所、国土数値情報 A31a / A33 / A40、沖縄県のハザードデータ、デジタル庁ABR、
   国土地理院タイルなど）。リポジトリには含めていません。データごとに利用条件・出典表示が異なります
 - 地図ライブラリ Leaflet（BSD-2-Clause。`sheltermatch_review.zip` の `assets/leaflet-LICENSE.txt` を維持）、
   Python / Google Colab の依存ライブラリ
