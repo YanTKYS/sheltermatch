@@ -44,10 +44,12 @@ MIT License の対象にも含みません）。
 | --- | --- | --- | --- |
 | BODIK 自治体標準オープンデータ（指定緊急避難場所）**糸満市**（既定の設定 `itoman-city` の resource_id `3132a0a4-f522-4b2d-bf18-f106d8b3a5ae`） | 避難所の名称・緯度・経度（BODIK Data API） | <https://data.bodik.jp/dataset/472107_evacuation_space> | **確認済み**: 提供 糸満市（情報政策課）、ライセンス「クリエイティブ・コモンズ 表示 4.0 国際」（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。出典・ライセンスは、このデータをBODIK APIから取得したときの `sheltermatch_review.zip` の `THIRD_PARTY_NOTICES.txt` に載せる（下記の「避難所データの出典の付け方」） |
 | BODIK の他の自治体のデータ・利用者が持ち込む避難所一覧CSV | 同上 | データセット・提供元ごとに確認 | **未確認**（上の糸満市の出典・ライセンスは付けない） |
-| 国土数値情報 洪水浸水想定区域データ（A31a） | ハザード区域（洪水） | <https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A31.html>（国土数値情報の利用約款） | **未確認**（下記の注） |
-| 国土数値情報 土砂災害警戒区域データ（A33） | ハザード区域（土砂災害） | <https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A33.html>（国土数値情報の利用約款） | **未確認**（下記の注） |
-| 沖縄県 津波浸水想定図 | ハザード区域（津波） | <http://gis.pref.okinawa.jp/OpenData/> | **未確認**（下記の注） |
-| 沖縄県 高潮浸水想定区域図 | ハザード区域（高潮） | <https://www.pref.okinawa.jp/machizukuri/kaigankasen/1013605/1040838.html> | **未確認**（下記の注） |
+| 国土数値情報 洪水浸水想定区域データ（A31a） | ハザード区域（洪水） | <https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A31.html>（国土数値情報の利用規約） | **確認済み（2027-01-01、2025年度版）**: オープンデータ（CC BY 4.0）。年度により条件が異なる |
+| 国土数値情報 土砂災害警戒区域データ（A33） | ハザード区域（土砂災害） | <https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A33-2025.html>（国土数値情報の利用規約） | **確認済み（2027-01-01、2025年度版）**: オープンデータ（CC BY 4.0、一部制限）。沖縄県は商用利用可・再配信可の区分。年度・都道府県により条件が異なる |
+| 国土数値情報 津波浸水想定データ（A40）**沖縄県版** | ハザード区域（津波。通常手順の第一候補） | <https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A40-v2_1.html>、沖縄県版と同じ平成28年度版の説明 <https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A40.html>（国土数値情報の利用規約と、都道府県ごとの条件） | **確認済み（2027-01-01）**: 商用利用可・再配信可。ただし区分の記載がページで異なる（現行の第2.1版は「オープンデータ」、平成28年度版を含む第1.1版は「条件付公開（原則として商用利用可・再配信可）」として、沖縄県がこれより浸水面積の大きい津波浸水予測図〈平成24年度〉を別に作成している旨を注記）。再配布する場合は、両方の記載を確認する |
+| 沖縄県 津波浸水予測図（H26。A40の代わりに使う場合） | ハザード区域（津波） | <https://data.bodik.jp/dataset/470007_tunamisinnsuiyosouzu_h26> | **確認済み（2027-01-01）**: 提供 沖縄県（土木建築部 海岸防災課）、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| 沖縄県 津波浸水予測図（H24。旧系列。通常手順では使わない） | 過去の検証で使用 | 検証時の取得元 <http://gis.pref.okinawa.jp/OpenData/>（2027-01-01 は接続できず） | **未確認**（検証時の取得元の条件。下記の注） |
+| 沖縄県 高潮浸水想定区域図（令和8年8月27日指定） | ハザード区域（高潮） | <https://data.bodik.jp/dataset/470007_takashioshinsuisoutei-r8>（指定の案内: <https://www.pref.okinawa.jp/machizukuri/kaigankasen/1013605/1040838.html>） | **確認済み（2027-01-01）**: 提供 沖縄県、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | デジタル庁 アドレス・ベース・レジストリ（ABR） | 住所→座標変換（`address_geocode.ipynb`） | <https://dataset.address-br.digital.go.jp/> | **未確認**（下記の注） |
 | 国土地理院 地理院タイル（淡色地図） | レビューZIPの背景地図（画像にして同梱） | <https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html> | 利用条件の本文は、この作業では未確認（PRのレビューで公式ページの存在を確認）。出典「国土地理院」の表示に加え、**タイルを結合・切り出して画像に加工した旨**を、ZIP内の `gsi-basemap-NOTICE.txt`・`THIRD_PARTY_NOTICES.txt`・画面の出典表示で維持 |
 
@@ -64,10 +66,12 @@ MIT License の対象にも含みません）。
 
 出典を確認済みのデータを増やすときは、`src/review/review_builder.py` の `KNOWN_SHELTER_DATASETS` に、公式ページで確認した出典・ライセンスを追加します。
 
-> **注（確認状況）**: 今回の作業環境では、これらの公式サイトへ接続できず、利用条件の本文を読めませんでした。
-> そのため、**条件を推測で記載していません。** 実際に使うデータセットの利用条件（ライセンス表示の有無、出典の表記方法、
+> **注（確認状況）**: 「未確認」のものは、確認を行った時点で公式サイトへ接続できず、利用条件の本文を読めませんでした。
+> そのため、**条件を推測で記載していません。** 「確認済み」のものも、確認日・確認した版での記載です。実際に使うデータセットの利用条件（ライセンス表示の有無、出典の表記方法、
 > 加工・再配布の条件）は、上の公式の確認先で、取得した時点のものを確認してください。確認できない場合は、
 > 個別に提供元へ確認する前提のままにします。
+> 国土数値情報は、出典の記載と、編集・加工した場合はその旨の記載が求められます（利用規約の記載例:
+> 「国土数値情報（○○データ）」（国土交通省）（当該ページのURL）を加工して作成）。
 > ハザード区域の画像（`sheltermatch_review.zip` の `assets/hazard_*.png`）や、背景地図の画像を再配布・
 > 公開する場合は、提供元ごとに必要な出典表示と加工の注記を付けてください。
 
